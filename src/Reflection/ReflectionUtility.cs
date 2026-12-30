@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using HarmonyLib;
 using UnityEngine;
 using UniverseLib.Config;
 using UniverseLib.Runtime;
@@ -38,7 +39,6 @@ public class ReflectionUtility
 
     protected virtual void Initialize()
     {
-        SetupTypeCache();
         Initializing = false;
     }
 
@@ -142,15 +142,9 @@ public class ReflectionUtility
 
     internal virtual Type Internal_GetTypeByName(string fullName)
     {
-        if (shorthandToType.TryGetValue(fullName, out Type shorthand))
-            return shorthand;
 
-        AllTypes.TryGetValue(fullName, out Type type);
 
-        if (type == null)
-            type = Type.GetType(fullName);
-
-        return type;
+        return AccessTools.TypeByName(fullName);
     }
 
 #if MONO

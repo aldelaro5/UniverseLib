@@ -38,7 +38,7 @@ namespace UniverseLib.Runtime.Mono
                     typeof(Texture), typeof(int), typeof(int), typeof(int), typeof(int)
                 });
 
-            if (ReflectionUtility.GetTypeByName("UnityEngine.ImageConversion") is Type imageConversion)
+            if (AccessTools.TypeByName("UnityEngine.ImageConversion") is Type imageConversion)
                 mi_EncodeToPNG = imageConversion.GetMethod("EncodeToPNG", ReflectionUtility.FLAGS);
             else
                 mi_EncodeToPNG = typeof(Texture2D).GetMethod("EncodeToPNG", ReflectionUtility.FLAGS);
